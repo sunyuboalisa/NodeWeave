@@ -1,0 +1,9 @@
+[Unit]
+Description=NetDock local IPC for UID %i
+[Socket]
+ListenStream=/run/netdock-%i.sock
+SocketMode=0600
+SocketUser=%i
+RemoveOnStop=yes
+[Install]
+WantedBy=sockets.target

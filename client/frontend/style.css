@@ -1,0 +1,70 @@
+@import "tailwindcss";
+body { background:#f3f6fa;color:#14253b;font-family:"Segoe UI","Microsoft YaHei",sans-serif }
+button {cursor:pointer}
+.route-confirm{display:flex;align-items:center;width:100%;gap:12px;padding:10px;color:#475569;background:#fff7ed;border-radius:8px;font-size:13px;flex-wrap:wrap}
+.route-confirm span{margin-right:auto}
+.route-panel h3{font-weight:600;color:#304660;font-size:13px}
+.route-panel section small{margin-top:4px;overflow-wrap:anywhere}
+.route-access{background:#f6f9fd;border-radius:10px;padding:14px 16px}
+.route-access .route-row:last-child{padding-bottom:0}
+.route-panel .route-row+.route-row{border-top:1px solid #e1e8f1}
+.route-out{padding:16px 4px 0}
+.network-modal:has(.route-editor){height:min(580px,90dvh);max-height:90dvh}
+.modal-content:has(.route-editor){overflow:hidden;padding:0;scrollbar-gutter:auto}
+.route-editor{display:flex;flex-direction:column;height:100%;font-size:14px}
+.route-editor fieldset{overflow:auto;flex:1;min-height:0;padding:4px 8px 10px 2px;scrollbar-gutter:stable}
+.route-editor label{display:block;font-weight:500}
+.route-editor :is(input:not([type=checkbox]),select){display:block;width:100%;margin-top:5px;font-weight:400}
+.route-editor :is(input:not([type=checkbox]),select):disabled{background:#f1f5f9;color:#475569;opacity:1}
+.route-editor input[type=checkbox]{vertical-align:middle;margin-right:7px;accent-color:#315cfa}
+.route-editor .member-options{display:flex;flex-wrap:wrap;gap:10px 20px;margin:6px 0;padding:10px 12px;background:#f5f8fc;border-radius:8px;overflow-wrap:anywhere}
+.route-editor footer{border-top:1px solid #e2e8f0;padding-top:12px}
+.route-editor footer p{max-height:60px;overflow:auto;margin-bottom:6px}
+.management>div:first-child{padding:12px 0}
+.route-panel .route-row{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.route-row>:first-child{margin-right:auto;overflow-wrap:anywhere}
+.route-panel small{display:block;color:#5e7187;font-weight:400}
+.route-row>button:not([class]){color:#2359ce}
+.route-panel form input:not([type=checkbox]),.route-panel select{padding:8px;border:1px solid #d1dbe8;border-radius:7px;background:white}
+.route-panel button:disabled{opacity:.5}
+.shell{display:grid;grid-template-columns:176px minmax(0,1fr);min-height:100vh}
+.shell > .sidebar{position:sticky;top:0;height:100vh;background:white;border-right:1px solid #e0e7f0;padding:22px 12px}
+.brand,.shell nav button,.management summary{display:flex;align-items:center;gap:11px}
+.brand{font-size:20px;margin:0 10px 32px}
+.brand svg,.management summary svg{color:#2860ec}
+.shell nav button{width:100%;border-radius:10px;padding:12px 15px;color:#50647d;font-size:14px;margin-bottom:5px}
+.shell nav button:hover{background:#f4f7fc}
+.shell nav button[aria-current]{color:#2257df;background:#eaf1ff;font-weight:600}
+.management{background:white;border:1px solid #e0e7f0;border-radius:16px;padding:0 20px 4px}
+.management details{border-top:1px solid #e8eef6;padding:17px 0;margin:0}
+.management>div{margin:0}
+.management summary{color:#1b3250;font-weight:600;list-style:none}
+.management summary small{font-weight:400;color:#61728a;overflow-wrap:anywhere}
+.management summary::after{content:"";margin-left:auto;border:solid #8191a7;border-width:0 1.5px 1.5px 0;width:7px;height:7px;transform:rotate(45deg)}
+.management details[open]>summary::after{transform:rotate(225deg)}
+.management details[open]>summary{margin-bottom:12px}
+.management button{overflow-wrap:anywhere}
+@media(max-width:865px){
+ .shell{grid-template-columns:68px minmax(0,1fr)}
+ .brand strong,.shell nav span{display:none}
+ .shell nav button{justify-content:center;padding:12px 0}
+ .shell main{padding:16px}
+}
+button:disabled {cursor:default}
+body:has(dialog[open]) {overflow:hidden}
+.network-modal {border:1px solid #dce4ef;height:min(540px,85dvh);overflow:hidden}
+.network-modal[data-compact=true] {height:min(410px,85dvh)}
+.network-modal[open] {display:flex;flex-direction:column}
+.network-modal>header {flex:none;padding-bottom:10px}
+.modal-content {min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:2px 8px 4px 2px}
+.modal-content header {flex:none}
+.network-modal details {border-top:1px solid #e4eaf2;margin:0;padding:14px 0}
+.network-modal details:last-child {padding-bottom:0}
+.network-modal summary {color:#243c5a;font-weight:500;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;overflow-wrap:anywhere}
+.network-modal summary:hover {color:#245de9}
+.network-modal summary::after {content:"";width:7px;height:7px;flex:none;margin-right:5px;border:solid #7489a5;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.network-modal details[open]>summary::after {transform:rotate(225deg)}
+.network-modal summary::-webkit-details-marker {display:none}
+.network-modal input {min-width:0}
+.network-modal code {font-variant-numeric:tabular-nums}
+

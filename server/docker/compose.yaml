@@ -1,0 +1,15 @@
+name: netdock-signal
+services:
+  signal:
+    build: .
+    image: localhost/netdock-signal:standalone
+    pull_policy: never
+    read_only: true
+    cap_drop: [ALL]
+    command: ["-init-if-missing", "${NETDOCK_ADDRESS:?set NETDOCK_ADDRESS}:${NETDOCK_PORT:-9443}", "-nodes", "${NETDOCK_NODES:-16}", "-dir", "/data/network"]
+    ports:
+      - "${NETDOCK_PORT:-9443}:${NETDOCK_PORT:-9443}/tcp"
+      - "${NETDOCK_PORT:-9443}:${NETDOCK_PORT:-9443}/udp"
+    volumes: ["state:/data"]
+volumes:
+  state: {}

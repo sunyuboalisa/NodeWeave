@@ -1,0 +1,59 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "NetDock · 一键启动（含信令）",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}/client",
+      "buildFlags": "-tags=desktop,dev,debug,devtools",
+      "env": {
+        "devserver": "127.0.0.1:34115",
+        "frontenddevserverurl": "http://127.0.0.1:5173",
+        "NETDOCK_MANAGE_VITE": "1",
+        "NETDOCK_COORDINATOR": "1"
+      },
+      "preLaunchTask": "NetDock managed build",
+      "cwd": "${workspaceFolder}/client"
+    },
+    {
+      "name": "NetDock · Go 桌面调试",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}/client",
+      "buildFlags": "-tags=desktop,dev,debug,devtools",
+      "env": {
+        "devserver": "127.0.0.1:34115",
+        "frontenddevserverurl": "http://127.0.0.1:5173",
+        "NETDOCK_MANAGE_VITE": "1"
+      },
+      "preLaunchTask": "NetDock service build",
+      "cwd": "${workspaceFolder}/client"
+    },
+    {
+      "name": "NetDock · 信令服务器",
+      "type": "go",
+      "request": "launch",
+      "mode": "debug",
+      "program": "${workspaceFolder}/server/cmd/coordinator",
+      "cwd": "${workspaceFolder}/server",
+      "args": [
+        "-config",
+        "${workspaceFolder}/coordinator.json"
+      ],
+      "output": "${workspaceFolder}/.tools/signal-dlv.exe"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "NetDock · 客户端 + 信令服务器",
+      "configurations": [
+        "NetDock · Go 桌面调试",
+        "NetDock · 信令服务器"
+      ],
+      "stopAll": true
+    }
+  ]
+}

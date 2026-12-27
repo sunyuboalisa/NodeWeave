@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=NetDock
+Comment=NetDock 虚拟组网
+Exec=/usr/bin/netdock
+Icon=netdock
+Terminal=false
+Categories=Network;

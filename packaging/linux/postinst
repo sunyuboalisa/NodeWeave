@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+if [ "$1" = configure ] && ! grep -Eq '^hosts:.*[[:space:]]netdock([[:space:]]|$)' /etc/nsswitch.conf; then
+ sed -i -E '/^hosts:/s/([[:space:]])dns([[:space:]]|$)/\1netdock [NOTFOUND=return] dns\2/' /etc/nsswitch.conf
+fi

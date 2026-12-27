@@ -1,0 +1,29 @@
+name: netdock-gateway
+services:
+  gateway:
+    image: localhost/netdock-gateway:manual
+    build:
+      context: .
+      dockerfile: Dockerfile
+    pull_policy: never
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    cap_add: [NET_ADMIN]
+    devices: ["/dev/net/tun:/dev/net/tun"]
+    environment:
+      NETDOCK_INVITE_FILE: /data/invite
+      NETDOCK_TARGET: "${NETDOCK_TARGET:?missing target}"
+      NETDOCK_PROTOCOL: "${NETDOCK_PROTOCOL:?missing protocol}"
+      NETDOCK_PORTS: "${NETDOCK_PORTS:?missing ports}"
+      NETDOCK_MEMBERS: "${NETDOCK_MEMBERS:?missing member key}"
+    volumes: ["identity:/data"]
+    networks: [lab]
+networks:
+  lab:
+    external: true
+    name: "${NETDOCK_NETWORK}"
+volumes:
+  identity:
+    external: true
+    name: "${NETDOCK_VOLUME}"

@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NetDock · 信令管理</title><link rel="stylesheet" href="app.css"><script defer src="app.js"></script></head>
+<body><header><div><strong><svg viewBox="0 0 32 32" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 10v7M6 23v-6h20v6"/><rect x="12" y="2" width="8" height="8" rx="2"/><rect x="2" y="22" width="8" height="8" rx="2"/><rect x="22" y="22" width="8" height="8" rx="2"/></svg>NetDock</strong><span>信令管理</span><button hidden id="logout">退出登录</button></div></header>
+<main><section id="login"><h1>管理员登录</h1><p id="host"></p><form id="auth"><label>管理员访问密钥<input type="password" id="key" placeholder="粘贴 NDA1- 开头的密钥" autocomplete="off" maxlength="5500"></label><button class="primary">登录</button></form><label class="file">选择 admin.json 登录<input type="file" accept=".json" id="file"></label><small>仅使用此服务器的管理员凭据。请先核对服务器证书。</small></section>
+<div id="dashboard" hidden><div class="row"><div><h1>服务器概览</h1><p id="address"></p></div><button id="refresh">刷新</button></div>
+<div id="metrics"><section>网络总数<b id="networks"></b></section><section>已加入设备<b id="members"></b></section><section>在线设备<b id="online"></b></section></div>
+<div class="grid"><section><h2>网络列表</h2><p>按网络统计设备，最近 60 秒有同步的设备计为在线。</p><div class="scroll"><table><thead><tr><th>网络 / 网段</th><th>在线 / 已加入</th><th>容量</th><th>管理权限</th></tr></thead><tbody id="rooms"></tbody></table></div><p id="empty">尚未创建网络</p><small>创建者网络仅供查看。旧网络可由服务器管理员管理。</small></section>
+<section><h2>创建策略</h2><form id="policy"><label>创建权限<select id="mode"><option value="open">开放 · 所有设备</option><option value="authorized">授权 · 指定设备列表</option><option value="private">私有 · 管理员指定设备</option></select></label>
+<label id="listLabel" hidden>设备授权 ID，每行一个<textarea id="allowed" rows="4"></textarea></label>
+<label id="privateLabel" hidden>设备授权 ID<input id="private" placeholder="留空仅允许管理员创建"></label>
+<label>每台设备可创建的网络数<input type="number" required min="1" max="254" id="limit"></label><small>保存后立即生效，不会断开已有网络。授权 ID 可在客户端测试连接后查看。</small>
+<button class="primary">保存策略</button></form></section></div></div>
+<p id="notice" role="status"></p></main>
+<dialog id="editor"><form id="change"><h2>管理旧网络</h2><label>网络名称<input id="name" required maxlength="32"></label><label>虚拟网段<input id="cidr" required></label><small>修改网段会重建此网络的隧道。</small><div class="row"><button type="button" id="cancel">取消</button><button class="primary">保存修改</button></div></form><details><summary>销毁网络</summary><p id="warning"></p><input id="confirm" placeholder="输入完整网络名称"><button id="destroy" disabled>永久销毁</button></details><p id="problem" role="alert"></p></dialog></body></html>

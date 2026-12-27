@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+if [ "$1" = remove ]; then
+ sed -i '/^hosts:/s/netdock \[NOTFOUND=return\] dns/dns/' /etc/nsswitch.conf
+fi
