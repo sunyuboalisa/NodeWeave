@@ -5,7 +5,8 @@ v=$(tr -d '\r\n' < client/VERSION)
 app=build/NodeWeave.app
 bin=$app/Contents/MacOS
 mkdir -p "$bin" "$app/Contents/Resources"
-export MACOSX_DEPLOYMENT_TARGET=12.0
+export MACOSX_DEPLOYMENT_TARGET=13.0
+export CGO_LDFLAGS='-framework UniformTypeIdentifiers'
 for arch in arm64 amd64; do
   CGO_ENABLED=1 GOARCH=$arch go build -trimpath -tags desktop,production -o "build/gui-$arch" ./client
   CGO_ENABLED=0 GOARCH=$arch go build -trimpath -o "build/daemon-$arch" ./client/cmd/netdockd
