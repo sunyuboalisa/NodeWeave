@@ -1,0 +1,28 @@
+name: macOS package
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['packaging/macos/**', '.github/workflows/macos.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm run build
+        working-directory: client/frontend
+      - run: bash packaging/macos/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-universal
+          path: build/NodeWeave-*-macos-universal.zip
+          if-no-files-found: error

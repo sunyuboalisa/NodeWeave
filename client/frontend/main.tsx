@@ -1,3 +1,4 @@
+import {UpdatePanel,type UpdateAPI} from './UpdatePanel'
 import {TunnelPanel,type TunnelAPI} from './TunnelPanel'
 import {useEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
@@ -5,7 +6,7 @@ import {Network,RefreshCw,Settings,Waypoints,SlidersHorizontal} from 'lucide-rea
 import {Button} from './components/ui/button'
 import './style.css'
 type Adapter={Name:string;IP:string;MTU:number}
-declare global { interface Window {go?:{main:{App:TunnelAPI & {Interfaces():Promise<Adapter[]>}}}} }
+declare global { interface Window {go?:{main:{App:TunnelAPI & UpdateAPI & {Interfaces():Promise<Adapter[]>}}}} }
 function App(){
  const [page,navigate]=useState('home')
  const settings=page==='settings'
@@ -26,10 +27,11 @@ function App(){
  }
  useEffect(()=>{if(settings)void refresh()},[settings])
  return <div className="shell">
- <aside className="sidebar"><div className="brand"><Network size={23}/><strong>NetDock</strong></div>
+ <aside className="sidebar"><div className="brand"><Network size={23}/><strong>NodeWeave</strong></div>
  <nav aria-label="主导航">{pages.map(({id,icon:Icon,label})=><button key={id} title={label} aria-label={label} aria-current={page===id?'page':undefined} onClick={()=>navigate(id)}><Icon size={19}/><span>{label}</span></button>)}</nav></aside>
  <main className="w-full min-w-0 max-w-5xl mx-auto p-5">
  <h1 className="text-xl font-semibold">{pages.find(p=>p.id===page)?.label}</h1>
+ <UpdatePanel settings={settings}/>
  <TunnelPanel settings={settings} managing={page==='manage'} openSettings={()=>navigate('settings')}/>
  {settings&&<>
  <div className="flex items-center gap-4 mt-8 mb-4"><h2 className="text-lg font-semibold">本机网卡 · IPv4</h2><small role="status" className="ml-auto text-slate-600">{busy?'读取中…':status}</small>

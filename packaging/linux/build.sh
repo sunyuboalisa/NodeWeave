@@ -15,7 +15,7 @@ go build -trimpath -tags desktop,production,webkit2_41 -o "$pkg/usr/bin/netdock"
 CGO_ENABLED=0 go build -trimpath -o "$pkg/usr/lib/netdock/netdockd" ./client/cmd/netdockd
 install -m644 packaging/linux/netdock@.* "$pkg/usr/lib/systemd/system/"
 install -m644 packaging/linux/netdock.desktop "$pkg/usr/share/applications/"
-install -m644 packaging/linux/netdock.png "$pkg/usr/share/pixmaps/"
+install -m644 client/netdock.png "$pkg/usr/share/pixmaps/"
 cat > "$pkg/DEBIAN/control" <<EOF
 Package: netdock
 Version: 0.1.0-1

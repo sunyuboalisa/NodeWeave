@@ -13,7 +13,7 @@ import (
 	"time"
 )
 
-const Address = "127.77.53.53:53"
+var Address = "127.77.53.53:53"
 
 func ValidLabel(s string) bool { return dnsname.ValidLabel(s) }
 

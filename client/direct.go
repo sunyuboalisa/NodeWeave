@@ -5,6 +5,8 @@ import (
 	"errors"
 	"net"
 	"net/netip"
+	"runtime"
+	"strings"
 	"time"
 
 	wr "github.com/wailsapp/wails/v2/pkg/runtime"
@@ -58,10 +60,22 @@ func adapterHas(id int, ip string) bool {
 	if e != nil || !addr.Is4() || !addr.IsPrivate() {
 		return false
 	}
+	if runtime.GOOS == "darwin" {
+		cards, _ := net.Interfaces()
+		for _, card := range cards {
+			if strings.HasPrefix(card.Name, "utun") && cardHas(card, addr) {
+				return true
+			}
+		}
+		return false
+	}
 	card, e := net.InterfaceByName(tunnel.AdapterName(id))
 	if e != nil {
 		return false
 	}
+	return cardHas(*card, addr)
+}
+func cardHas(card net.Interface, addr netip.Addr) bool {
 	list, e := card.Addrs()
 	if e != nil {
 		return false

@@ -1,3 +1,5 @@
+//go:build !darwin
+
 package main
 
 import (
@@ -92,3 +94,4 @@ func (d *desktop) configure(o *options.App) {
 	o.OnShutdown = d.shutdown
 	o.SingleInstanceLock = &options.SingleInstanceLock{UniqueId: "b7ca4c1f-36e5-4673-8445-75168fa5e289", OnSecondInstanceLaunch: func(options.SecondInstanceData) { d.show() }}
 }
+

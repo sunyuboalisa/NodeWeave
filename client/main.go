@@ -113,7 +113,7 @@ func main() {
 	defer cleanup()
 	app := &App{}
 	d := &desktop{app: app}
-	o := &options.App{Title: "NetDock · 虚拟组网", Width: 980, Height: 800, MinWidth: 700, MinHeight: 480, AssetServer: &assetserver.Options{Assets: assets}, Bind: []interface{}{app}}
+	o := &options.App{Title: "NodeWeave · 虚拟组网", Width: 980, Height: 800, MinWidth: 700, MinHeight: 480, AssetServer: &assetserver.Options{Assets: assets}, Bind: []interface{}{app}}
 	d.configure(o)
 	o.OnStartup = func(ctx context.Context) { app.ctx = ctx; d.startup(ctx); go app.directLoop(ctx) }
 	if err := wails.Run(o); err != nil {

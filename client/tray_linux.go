@@ -10,7 +10,7 @@ import (
 	"netdock/internal/bootstrap"
 )
 
-//go:embed packaging/linux/netdock.png
+//go:embed netdock.png
 var trayIcon []byte
 
 func configurePlatform(o *options.App) {
@@ -35,3 +35,4 @@ func closeWithoutTray(d *desktop, ctx context.Context) bool {
 	}
 	return false
 }
+
